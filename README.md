@@ -1,6 +1,12 @@
 # Nudge
 
-> Privacy-first desktop productivity app — Pomodoro timer, task manager, and AI-powered daily summaries. Your data never leaves your device.
+> Privacy-first desktop productivity app — Pomodoro timer, task manager, and AI-powered daily summaries. Activity tracking runs locally. Daily summaries can use local Ollama or the Gemini API.
+
+Start here to try Nudge. See [the original implementation](https://github.com/KillerMeritus/Nudge) for the initial build.
+
+## Summary privacy
+
+With Ollama, Nudge sends the summary prompt to the Ollama service on your own machine. With Gemini selected, Nudge sends the prompt to Google. The prompt can include activity samples, app and window titles, task titles, and distraction events. Choose Ollama if you want summary processing to stay on your device.
 
 Built with **Tauri + React** (frontend) and **Python FastAPI** (backend). macOS and Windows.
 
@@ -161,12 +167,11 @@ npm run tauri dev
 - ✅ Pomodoro timer (focus, short break, long break)
 - ✅ Task CRUD (title, description, priority, tags, estimated time, recurring)
 - ✅ Activity monitoring (window title every 5s)
-- ✅ Daily summary via Gemini API (add key in Settings)
+- ✅ Daily summaries via Gemini API or local Ollama
 - ✅ Settings persistence
 
 ## Phase 2 (post-hackathon)
 
-- Local LLM via Ollama (Gemma)
 - WebSocket real-time distraction alerts
 - SQLite database
 - Full UI-level scraping (Accessibility API depth 8)
@@ -179,4 +184,3 @@ npm run tauri dev
 See [API_CONTRACT.md](./API_CONTRACT.md) for all endpoints, request bodies, and response shapes.
 
 Interactive docs available at http://127.0.0.1:8080/docs when the server is running.
-# Nudge-ship-to-scale
